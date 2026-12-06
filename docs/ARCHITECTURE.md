@@ -1913,8 +1913,25 @@ Other sections (`MECHANICS`, `ELECTRICS`, `MAGNETICS`, `THERMODYNAMICS`,
 
 The `@whereq/react` demo at `/react`. It follows the standard feature shape
 (`pages/` + `components/{sidebar,workspace}` + `store/` + `models/`), and the
-six primitives of the library are its **child pages**: `SearchBox`, `Tag`,
-`Toast`, `Avatar`, `Scrollbar` and `CountryFlag`.
+seven primitives of the library are its **child pages**: `SearchBox`, `Tag`,
+`Toast`, `Avatar`, `Scrollbar`, `CountryFlag` and `CopyField`.
+
+**The install block is the library's own `<CopyField>`** (on `/react` and on
+`/luca`): the "Install" caption sits above the command and the copy button
+right after it. A command too long for the 38rem column is cut with an
+ellipsis — its full text is the tooltip and is what gets copied — so the
+documentation column never grows a horizontal scrollbar. Both pages theme it
+with `INSTALL_COPY_THEME` from `features/react/utils/theme.ts` (MetroUI values
+as `--wq-copy-*` tokens; the button is the accent on a soft accent ground
+instead of the library's default cyan). The `CopyField` child page shows the
+inline label (the dApp address-bar look the component came from), a shortened
+`displayValue`, the truncate and wrap overflow modes in a narrow column, and
+an editable field. `CopyField` shipped in `@whereq/react` **0.11.0** (along
+with its ligature fix), which is the version the app depends on (`^0.11.0`).
+
+**No ligatures in literal text.** Fira Code draws `0x` as `0×` and `??` as
+`⁇`. The library's `CopyField` turns ligatures off in its value, and
+`.wq-react__code` does the same for the code samples.
 
 The rail on the left holds one button per primitive, the resizable workspace
 shows the live demo of the selected one (plus its code snippet), and the panel

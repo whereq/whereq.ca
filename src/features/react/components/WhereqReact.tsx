@@ -1,12 +1,13 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { FaGithub } from "react-icons/fa";
-import { Scrollbar } from "@whereq/react";
+import { CopyField, Scrollbar } from "@whereq/react";
 
 import { SectionType } from "@/features/react/models/ReactEnum";
 import { useReactStore } from "@/features/react/store/reactStore";
 import { SECTION_META } from "@/features/react/utils/sections";
 import { LIBRARY_PACKAGE, LIBRARY_REPO, LIBRARY_NPM } from "@/features/react/utils/constants";
+import { INSTALL_COPY_THEME } from "@/features/react/utils/theme";
 
 /**
  * The documentation panel of the demo.
@@ -37,10 +38,13 @@ export const WhereqReact = () => {
                 component from the published package, not a screenshot of it.
             </p>
 
-            <div className="wq-react__install">
-                <span>Install</span>
-                <code>{`yarn add ${LIBRARY_PACKAGE}`}</code>
-            </div>
+            <CopyField
+                className="wq-react__install"
+                label="Install"
+                labelPlacement="stacked"
+                value={`yarn add ${LIBRARY_PACKAGE}`}
+                theme={INSTALL_COPY_THEME}
+            />
 
             <div className="wq-react__links">
                 <a className="wq-react__link" href={LIBRARY_REPO} target="_blank" rel="noreferrer">

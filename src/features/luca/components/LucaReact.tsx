@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { FaGithub } from "react-icons/fa";
-import { Scrollbar, Tag } from "@whereq/react";
+import { CopyField, Scrollbar, Tag } from "@whereq/react";
 import { ENGINE_VERSION } from "@luca-game/engine";
 import { GAMES, PLATFORM_VERSION, PLAYABLE_GAMES } from "@luca-game/platform";
 
@@ -17,6 +17,7 @@ import {
     PLATFORM_NPM,
     PLATFORM_PACKAGE,
 } from "@/features/luca/utils/constants";
+import { INSTALL_COPY_THEME } from "@/features/react/utils/theme";
 
 /**
  * The documentation panel of the demo.
@@ -52,10 +53,13 @@ export const LucaReact = () => {
                 published packages, not a recording of them.
             </p>
 
-            <div className="wq-react__install">
-                <span>Install</span>
-                <code>{`yarn add ${ENGINE_PACKAGE} ${PLATFORM_PACKAGE} react-i18next i18next`}</code>
-            </div>
+            <CopyField
+                className="wq-react__install"
+                label="Install"
+                labelPlacement="stacked"
+                value={`yarn add ${ENGINE_PACKAGE} ${PLATFORM_PACKAGE} react-i18next i18next`}
+                theme={INSTALL_COPY_THEME}
+            />
 
             <div className="wq-luca__versions">
                 <Tag variant="dot" dotColor="#f5a623">{`${ENGINE_PACKAGE} ${ENGINE_VERSION}`}</Tag>

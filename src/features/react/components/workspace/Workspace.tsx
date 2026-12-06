@@ -8,6 +8,7 @@ import { ToastSection } from "@/features/react/components/workspace/ToastSection
 import { AvatarSection } from "@/features/react/components/workspace/AvatarSection";
 import { ScrollbarSection } from "@/features/react/components/workspace/ScrollbarSection";
 import { CountryFlagSection } from "@/features/react/components/workspace/CountryFlagSection";
+import { CopyFieldSection } from "@/features/react/components/workspace/CopyFieldSection";
 
 /**
  * The live workspace — the child page of the selected primitive.
@@ -44,6 +45,7 @@ export const Workspace = () => {
             {activeSection === SectionType.AVATAR && <AvatarSection />}
             {activeSection === SectionType.SCROLLBAR && <ScrollbarSection />}
             {activeSection === SectionType.COUNTRY_FLAG && <CountryFlagSection />}
+            {activeSection === SectionType.COPY_FIELD && <CopyFieldSection />}
         </Resizable>
     );
 };

@@ -5,6 +5,7 @@ import {
     faUser,
     faArrowsUpDown,
     faFlag,
+    faCopy,
     type IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
 import { SectionType } from "@/features/react/models/ReactEnum";
@@ -40,5 +41,10 @@ export const SECTION_META: Record<SectionType, { title: string; blurb: string; i
         title: "CountryFlag",
         blurb: "Country flags drawn as inline SVG from a built-in registry of 65 countries — no image requests, no flag CDN.",
         icon: faFlag,
+    },
+    [SectionType.COPY_FIELD]: {
+        title: "CopyField",
+        blurb: "A value with a copy button — an address, a key, an install command. The label sits inline or above; a long value is cut with an ellipsis, never a scrollbar, and still copies in full.",
+        icon: faCopy,
     },
 };
