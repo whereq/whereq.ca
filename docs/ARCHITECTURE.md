@@ -287,6 +287,7 @@ Concrete routes:
 | `/paws` | `features/paws/pages/PawsPage` | |
 | `/multimedia` | `features/multimedia/pages/MultimediaPage` | |
 | `/react` | `features/react/pages/ReactPage` | (@whereq/react demo) |
+| `/luca` | `features/luca/pages/LucaPage` | (Luca game engine playground) |
 
 Above the `<Routes>`, a `<RouteChangeTracker />` (from
 `components/analytics/`) fires a GA4 `page_view` event on every location
@@ -1976,6 +1977,62 @@ subtly wrong: the crescent of Pakistan opens up and to the right, Qatar's
 white band is at the *hoist*, and Kuwait's black trapezoid has its base on
 the hoist edge.
 
+### `luca/` — the Luca game engine playground
+
+**Luca React** at `/luca` demos the APIs of the Luca game engine — the
+engine behind the games on CatoBigato.com, published as
+`@luca-game/engine` + `@luca-game/platform` (source:
+github.com/MaggieMaomao/luca). It is built **on the `/react` demo's
+layout**: the page root carries both `wq-react` and `wq-luca`, imports
+`features/react/react.css`, and reuses the `.wq-react__*` classes and the
+`CodeBlock` component, so the two demos stay one design.
+`features/luca/luca.css` only adds what is Luca-specific.
+
+Nine child pages, one per API: `GameEngine` (eight bundled games, each
+imported from its own `@luca-game/platform/games/<slug>` subpath),
+`GameDefinition`, `useGameController`, `GameLifecycle`, the completion API
+(`CompletionProvider` / `useCompletion`), `GameState`, `GameStorage`, the
+registry (`GAMES`, `getGameFuzzy`, …) and the action engine's `GameHost`
+(the `toss` canvas game).
+
+**The demo has a game of its own.** `features/luca/games/twentyOne.tsx`
+("Race to 21") is written against the public `GameDefinition` contract only,
+and drives the definition, controller, lifecycle and completion pages —
+proof that the engine is an SDK, not just the collection. Its winning line is
+1, 5, 9, 13, 17, 21; the computer plays that strategy, and the completion
+page's `resolve()` answers with it.
+
+Things that are not visible from the code:
+
+- **Luca needs i18next.** Both packages call `useTranslation()`. The page
+  wraps itself in `<I18nextProvider>` with a **private** instance
+  (`utils/i18n.ts`) — whereq.ca has no i18n of its own. Every Luca string has
+  an English fallback (`t(key, "English")`), so an instance with no
+  resources renders English. **Exception:** `GameDefinition.stat.label` is
+  looked up as a *key* with the **slug** as its fallback — a plain `"Total"`
+  label renders as `WHEREQ-RACE-TO-21`. The demo's label is therefore a key
+  (`whereq.race.total`) with its text in the instance's resources.
+- **Luca's CSS is written against CatoBigato's theme variables** (`--bg`,
+  `--bg-2`, `--ink`, `--ink-muted`, `--rule`, `--orange`, `--blue`,
+  `--c-math`, `--r-1` …) and its buttons use CatoBigato's global `cb-btn`
+  classes, which the package does not ship. `luca.css` defines both,
+  **scoped to `.wq-luca`**, mapped to MetroUI dark and the 2px corner. The
+  page root also sets `data-theme="dark"`: the games that ship a dark
+  variant (Sudoku, …) key it on that attribute. The engine's win/loss
+  banners hard-code light-theme text colours and are overridden.
+- **Only one section is mounted at a time** — `<GameEngine>` binds its
+  keyboard map on `window`, so two engines on screen would both take every
+  key press.
+- **Undeclared dependencies.** `@luca-game/engine`'s root entry re-exports
+  the real-time engine, which imports `pixi.js` and `matter-js` statically,
+  but the package declares neither; the action engine lazy-imports
+  `@react-three/fiber`, and the platform's `hoops` game imports `three`. All
+  four are installed so the bundle resolves. three.js lands in a lazy chunk;
+  the rest (≈350 kB minified, with the games) is in the main bundle, in
+  line with the one-bundle design.
+- Scores are the engine's own: `localStorage` keys `luca:scores:<slug>`
+  (`DEFAULT_KEY_PREFIX`). The `GameStorage` page lists and clears them.
+
 ### `tag/`
 
 Stub. Same template as `category` and `paws`. **Bug**: in
@@ -2223,6 +2280,10 @@ rule is `@typescript-eslint/no-explicit-any`, which is why the
   `free-solid-svg-icons@7.3.1`
 - `@fontsource/fira-code@5.3.0`
 - `react-router-dom@7.18.6`
+- `@luca-game/engine@0.1.1` + `@luca-game/platform@0.1.1` (the `/luca`
+  playground) with their peers `i18next@27` + `react-i18next@17`, and the
+  undeclared `pixi.js@8` + `matter-js@0.20` + `three@0.187` +
+  `@react-three/fiber@9` the engine and games import
 
 Build deps: `@vitejs/plugin-react@6.3.0`, `vite@8.3.8`, `vite-plugin-svgr@5.2.0`,
 `tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `postcss@8.5.33`,

@@ -1,0 +1,504 @@
+/* ============================================================
+   Luca React — the Luca game engine playground
+   ------------------------------------------------------------
+   The page reuses the @whereq/react demo's layout classes
+   (`.wq-react__*` in features/react/react.css). This file adds two
+   things on top:
+
+   1. The design tokens the Luca packages read. Luca's CSS is written
+      against CatoBigato's theme variables (`--bg`, `--ink`, `--orange`,
+      `--r-1` …) with light-theme fallbacks. Defined here, scoped to the
+      page, they turn the games into MetroUI dark: the same palette and
+      the same 2px corner as the rest of the app. `--rule` also exists
+      on :root for @whereq/react — the scoped value only applies inside
+      the page, and it is the same orange rule colour anyway.
+   2. The `cb-btn` button classes the engine's footer and banners use,
+      which CatoBigato defines globally and the package does not ship.
+   ============================================================ */
+
+.wq-luca {
+  --bg: var(--color-metro-bg);
+  --bg-2: #1c2233;
+  --bg-deep: #0f1420;
+  --card-bg: #1c2233;
+  --ink: var(--color-metro-text);
+  --ink-soft: #c9bfa5;
+  --ink-muted: var(--color-metro-text-muted);
+  --rule: rgba(245, 166, 35, 0.16);
+  --rule-soft: rgba(245, 166, 35, 0.08);
+  --orange: #f5a623;
+  --orange-d: #d4880f;
+  --orange-l: #fbd07f;
+  --blue: #4da8f0;
+  --c-math: #4da8f0;
+  --c-phys: #a78bfa;
+  --color-error: #f47b6b;
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+  --font-sans: 'Fira Code', monospace;
+  --font-serif: 'Fira Code', monospace;
+  /* The app's corner is the xs step everywhere; a circle stays a circle. */
+  --r-1: 2px;
+  --r-2: 2px;
+  --r-3: 2px;
+  --r-round: 999px;
+}
+
+/* ---------- the engine's buttons ---------- */
+.wq-luca .cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--color-metro-border);
+  border-radius: var(--radius-metro-xs);
+  background: var(--color-metro-bg);
+  color: var(--color-metro-text);
+  font-family: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wq-luca .cb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wq-luca .cb-btn-sm { font-size: 11px; padding: 5px 12px; }
+.wq-luca .cb-btn-md { font-size: 12px; padding: 8px 16px; }
+.wq-luca .cb-btn-lg { font-size: 13px; padding: 10px 22px; }
+
+.wq-luca .cb-btn-primary {
+  border-color: transparent;
+  background: var(--orange);
+  color: #161b27;
+}
+
+.wq-luca .cb-btn-primary:hover:not(:disabled) {
+  background: var(--orange-l);
+}
+
+.wq-luca .cb-btn-secondary:hover:not(:disabled),
+.wq-luca .cb-btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-metro-border-hover);
+  background: var(--color-metro-accent-soft);
+  color: var(--color-metro-accent);
+}
+
+.wq-luca .cb-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* The engine's help overlay and banners sit over the board. The board's
+   panel is their positioning box, so they cover the game, not the page. */
+.wq-luca__stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.wq-luca .game-engine {
+  max-width: 640px;
+}
+
+.wq-luca kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 5px;
+  border: 1px solid var(--color-metro-border-hover);
+  border-radius: var(--radius-metro-xs);
+  background: var(--color-metro-bg);
+  color: var(--color-metro-text);
+  font-family: inherit;
+  font-size: 0.92em;
+  text-align: center;
+}
+
+.wq-luca code {
+  font-family: inherit;
+  color: var(--color-metro-text);
+}
+
+/* ---------- docs panel ---------- */
+.wq-luca__inline-link {
+  color: var(--color-metro-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-metro-border-hover);
+}
+
+.wq-luca__inline-link:hover {
+  border-bottom-style: solid;
+}
+
+.wq-luca__versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.wq-luca__pkg {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--color-metro-border);
+  border-radius: var(--radius-metro-xs);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--color-metro-text-dim);
+}
+
+/* ---------- shared bits of the workspace ---------- */
+.wq-luca__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wq-luca__row--center {
+  justify-content: center;
+}
+
+.wq-luca__spacer {
+  flex: 1 1 auto;
+}
+
+.wq-luca__muted {
+  font-size: 11px;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__trail {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: var(--color-metro-text-muted);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.wq-luca__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wq-luca__chip {
+  padding: 6px 12px;
+  border: 1px solid var(--color-metro-border);
+  border-radius: var(--radius-metro-xs);
+  background: var(--color-metro-bg-hover);
+  color: var(--color-metro-text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.wq-luca__chip:hover {
+  border-color: var(--color-metro-border-hover);
+  color: var(--color-metro-text);
+}
+
+.wq-luca__chip.is-active {
+  border-color: var(--color-metro-border-hover);
+  background: rgba(245, 166, 35, 0.12);
+  color: var(--color-metro-accent);
+}
+
+.wq-luca__chip:focus-visible,
+.wq-luca__link-button:focus-visible {
+  outline: 2px solid var(--color-metro-accent);
+  outline-offset: 2px;
+}
+
+.wq-luca .wq-react__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wq-luca__allowed {
+  border-color: var(--color-metro-border-hover);
+  color: var(--color-metro-accent);
+}
+
+.wq-luca__pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-metro-border);
+  border-radius: var(--radius-metro-xs);
+  font-size: 11px;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__pill.is-on {
+  border-color: rgba(63, 214, 143, 0.4);
+  color: var(--up);
+}
+
+/* A status badge — one colour per GameStatus. */
+.wq-luca__status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-metro-xs);
+  background: var(--color-metro-bg);
+  border: 1px solid var(--color-metro-border);
+  font-size: 11px;
+  color: var(--color-metro-text-muted);
+}
+
+.wq-luca__status.is-playing { color: var(--blue); border-color: rgba(77, 168, 240, 0.4); }
+.wq-luca__status.is-paused { color: var(--orange-l); border-color: var(--color-metro-border-hover); }
+.wq-luca__status.is-won { color: var(--up); border-color: rgba(63, 214, 143, 0.4); }
+.wq-luca__status.is-lost { color: var(--down); border-color: rgba(244, 123, 107, 0.4); }
+.wq-luca__status.is-loading { color: var(--c-phys); border-color: rgba(167, 139, 250, 0.4); }
+
+.wq-luca__field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__field input,
+.wq-luca__search {
+  padding: 6px 10px;
+  border: 1px solid var(--color-metro-border);
+  border-radius: var(--radius-metro-xs);
+  background: var(--color-metro-bg);
+  color: var(--color-metro-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.wq-luca__field input {
+  width: 14rem;
+}
+
+.wq-luca__field input[type="number"] {
+  width: 6rem;
+}
+
+.wq-luca__search {
+  margin-left: auto;
+  width: 10rem;
+}
+
+.wq-luca__field input:focus,
+.wq-luca__search:focus {
+  outline: none;
+  border-color: var(--color-metro-border-hover);
+}
+
+.wq-luca__link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-metro-text-dim);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+.wq-luca__link-button:hover {
+  color: var(--down);
+}
+
+/* ---------- tables ---------- */
+.wq-luca__table-wrap {
+  overflow-x: auto;
+}
+
+.wq-luca__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.wq-luca__table th,
+.wq-luca__table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-metro-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.wq-luca__table thead th {
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__table tbody tr:hover {
+  background: rgba(245, 166, 35, 0.04);
+}
+
+.wq-luca__matrix td {
+  text-align: center;
+  color: var(--up);
+}
+
+.wq-luca__matrix tbody th {
+  font-weight: 400;
+  color: var(--color-metro-text-muted);
+}
+
+.wq-luca__matrix tr.is-current th {
+  color: var(--color-metro-accent);
+}
+
+/* ---------- logs ---------- */
+.wq-luca__log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.wq-luca__log li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wq-luca__log code {
+  color: var(--color-metro-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.wq-luca__log-time {
+  flex-shrink: 0;
+  color: var(--color-metro-text-dim);
+}
+
+/* ---------- controller readout ---------- */
+.wq-luca__readout {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-metro-border);
+  font-size: 11.5px;
+}
+
+.wq-luca__readout dt {
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__readout dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--color-metro-text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Race to 21 (the demo's own game) ---------- */
+.wq-luca__race {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.wq-luca__race-total {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-metro-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wq-luca__race-total span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__race-track {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.wq-luca__race-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-metro-border);
+  border-radius: var(--radius-metro-xs);
+  font-size: 9px;
+  color: var(--color-metro-text-dim);
+}
+
+.wq-luca__race-cell.is-you {
+  border-color: transparent;
+  background: var(--orange);
+  color: #161b27;
+}
+
+.wq-luca__race-cell.is-cpu {
+  border-color: transparent;
+  background: var(--blue);
+  color: #161b27;
+}
+
+.wq-luca__step {
+  min-width: 4.5rem;
+  font-size: 15px;
+}
+
+.wq-luca__race-log {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: 11.5px;
+  color: var(--color-metro-text-muted);
+  white-space: pre;
+}
+
+.wq-luca__hint {
+  font-size: 11.5px;
+  color: var(--orange-l);
+}
+
+/* The engine's win and loss banners use light-theme text colours
+   (#066e3a / #b91c1c) that disappear on the dark board. */
+.wq-luca .game-engine-banner-win {
+  border-color: rgba(63, 214, 143, 0.35);
+  background: rgba(63, 214, 143, 0.08);
+  color: var(--up);
+}
+
+.wq-luca .game-engine-banner-loss {
+  border-color: rgba(244, 123, 107, 0.35);
+  background: rgba(244, 123, 107, 0.08);
+  color: var(--down);
+}
+
+.wq-luca .game-engine-banner p {
+  color: var(--color-metro-text-muted);
+}
+
+.wq-luca__matrix thead th {
+  text-align: center;
+}

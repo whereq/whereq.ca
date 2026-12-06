@@ -69,4 +69,5 @@ export const routeTitles: Record<string, string> = {
   "/academy": "Academy",
   "/paws": "Paws",
   "/react": "WhereQ React",
+  "/luca": "Luca React",
 };
