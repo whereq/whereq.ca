@@ -55,7 +55,7 @@ const apps: LabApp[] = [
 ];
 
 /** The number of primitives the @whereq/react demo exposes. */
-const LIBRARY_PRIMITIVES = 6;
+const LIBRARY_PRIMITIVES = 7;
 
 const ALL_CATEGORIES = "All";
 

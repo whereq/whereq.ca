@@ -6,6 +6,7 @@ import {
     Sub_Module_Avatar,
     Sub_Module_Scrollbar,
     Sub_Module_CountryFlag,
+    Sub_Module_CopyField,
 } from '@/features/react/utils/constants';
 
 /** The breadcrumb segment for each child page. */
@@ -16,4 +17,5 @@ export const Sub_Module_Path: Record<SectionType, string> = {
     [SectionType.AVATAR]: Sub_Module_Avatar,
     [SectionType.SCROLLBAR]: Sub_Module_Scrollbar,
     [SectionType.COUNTRY_FLAG]: Sub_Module_CountryFlag,
+    [SectionType.COPY_FIELD]: Sub_Module_CopyField,
 };

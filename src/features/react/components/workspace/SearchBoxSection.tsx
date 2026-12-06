@@ -12,6 +12,7 @@ const PRIMITIVES = [
     { key: "avatar", label: "Avatar", description: "Initials, image or presence dot" },
     { key: "scrollbar", label: "Scrollbar", description: "Thin, themeable scroll container" },
     { key: "country-flag", label: "CountryFlag", description: "Inline SVG flags" },
+    { key: "copy-field", label: "CopyField", description: "A value with a copy button" },
 ];
 
 /** Child page 1 — the shared search box, live. */

@@ -21,3 +21,34 @@ export const DEMO_SEARCH_THEME = {
     font: "'Fira Code', monospace",
     fontSize: "13px",
 };
+
+/**
+ * The copy field theme — the app's MetroUI values expressed as the
+ * library's `--wq-copy-*` tokens. The button is the accent on a soft
+ * accent ground rather than the library's cyan, so it sits in the palette.
+ */
+export const DEMO_COPY_THEME = {
+    bg: "#161b27",
+    border: "rgba(245,166,35,0.16)",
+    text: "#f0e6c8",
+    placeholder: "#6a737d",
+    labelText: "#f5a623",
+    labelBg: "#1c2233",
+    buttonBg: "rgba(245,166,35,0.10)",
+    buttonHoverBg: "rgba(245,166,35,0.22)",
+    buttonText: "#f5a623",
+    copiedBg: "rgba(63,214,143,0.16)",
+    copiedText: "#3fd68f",
+    radius: "2px",
+    font: "'Fira Code', monospace",
+    fontSize: "12.5px",
+};
+
+/**
+ * The same theme for an install block: the label above the command is the
+ * dim, letter-spaced caption the demo uses everywhere, not the accent.
+ */
+export const INSTALL_COPY_THEME = {
+    ...DEMO_COPY_THEME,
+    labelText: "#6a737d",
+};

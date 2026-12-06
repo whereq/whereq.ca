@@ -171,31 +171,17 @@
 }
 
 /* ---------- install block ---------- */
+/* The install command is the library's own <CopyField>: the label sits
+   above the command and the copy button right after it. A command too long
+   for the column is cut with an ellipsis (the full text is the tooltip and
+   is what gets copied) — never a horizontal scrollbar. The caption keeps the
+   demo's letter-spaced look. */
 .wq-react__install {
   margin-top: 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 16px;
-  border: 1px solid var(--color-metro-border);
-  border-radius: var(--radius-metro-xs);
-  background: var(--color-metro-bg);
-  font-size: 12.5px;
-  color: var(--color-metro-text);
-  overflow-x: auto;
 }
 
-.wq-react__install span {
-  color: var(--color-metro-text-dim);
+.wq-react__install > .wq-copy__label {
   letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-/* The install command stays on one line, like the code samples. */
-.wq-react__install code {
-  white-space: nowrap;
 }
 
 /* ---------- primitive index ---------- */
@@ -372,6 +358,9 @@
      reader has to work out which part belongs to which line. A line that
      is too long scrolls sideways instead. */
   white-space: pre;
+  /* Code is literal text: no Fira Code ligatures ("0x" as "0×", "??" as "⁇"). */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
   overflow-wrap: normal;
   word-break: normal;
   overflow-x: auto;
@@ -419,4 +408,20 @@
   accent-color: var(--color-metro-accent);
   width: 15px;
   height: 15px;
+}
+
+/* A demo panel holding several fields, one under the other. */
+.wq-react__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wq-react__stack > .wq-react__note {
+  margin-top: 0;
+}
+
+/* Holds a demo field to a narrow column, so its overflow behaviour shows. */
+.wq-react__narrow {
+  max-width: 26rem;
 }

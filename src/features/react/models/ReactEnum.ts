@@ -6,4 +6,5 @@ export enum SectionType {
     AVATAR = "Avatar",
     SCROLLBAR = "Scrollbar",
     COUNTRY_FLAG = "CountryFlag",
+    COPY_FIELD = "CopyField",
 }

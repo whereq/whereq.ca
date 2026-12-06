@@ -1193,10 +1193,10 @@
   resolved "https://registry.yarnpkg.com/@webgpu/types/-/types-0.1.74.tgz#e0e0417074a90da1929c7bf710d6bb970aa91b13"
   integrity sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==
 
-"@whereq/react@^0.10.0":
-  version "0.10.0"
-  resolved "https://registry.yarnpkg.com/@whereq/react/-/react-0.10.0.tgz#fadb86f2d88988db7bf260d80b3ca10d7ad14316"
-  integrity sha512-7cPlpS4Uk28YLmr3O3wZxDe9u4vr+5ev7AlOUAXO7TKwHk8bszgx+ssgAhmP5bjW521u4Two9BulYiYKTcbN8Q==
+"@whereq/react@^0.11.0":
+  version "0.11.0"
+  resolved "https://registry.yarnpkg.com/@whereq/react/-/react-0.11.0.tgz#d26087ad2bec20b50db403fe7b0c92399caa5a6e"
+  integrity sha512-l6ETncEHnhnpS+gXpv+I876gwjTfo3zAOYm14xcATK2UFv70y9WJ+yEu3Do/OAogymTmM3s6OfAukUjuQmGWEg==
 
 "@xmldom/xmldom@0.9.9":
   version "0.9.9"
