@@ -11,6 +11,7 @@ import {
   faTableCells,
   faInfinity,
   faScrewdriverWrench,
+  faGamepad,
   IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
@@ -66,6 +67,7 @@ export const AppLauncher = () => {
     { name: "Academy", icon: faGraduationCap, path: "/academy" },
     { name: "Paws", icon: faPaw, path: "/paws" },
     { name: "React", icon: FaReact, path: "/react" },
+    { name: "Luca", icon: faGamepad, path: "/luca" },
   ];
 
   return (

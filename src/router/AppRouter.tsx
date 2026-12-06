@@ -20,6 +20,7 @@ import ChemistryPage from "@/features/chemistry/pages/ChemistryPage";
 import PawsPage from "@/features/paws/pages/PawsPage";
 import MultimediaPage from "@/features/multimedia/pages/MultimediaPage";
 import ReactPage from "@/features/react/pages/ReactPage";
+import LucaPage from "@/features/luca/pages/LucaPage";
 import EventBoard from "@/pages/event-board/EventBoard";
 import Profile from "@/pages/profile/Profile";
 
@@ -61,6 +62,7 @@ export const AppRouter = () => {
           <Route path="/paws" element={<PawsPage />} />
           <Route path="/multimedia" element={<MultimediaPage />} />
           <Route path="/react" element={<ReactPage />} />
+          <Route path="/luca" element={<LucaPage />} />
         </Route>
       </Routes>
     </>

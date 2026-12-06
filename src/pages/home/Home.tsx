@@ -11,7 +11,8 @@ import { faHexagonNodes,
          faTableCells,
          faGraduationCap,
          faPhotoFilm,
-         faPaw} from "@fortawesome/free-solid-svg-icons";
+         faPaw,
+         faGamepad} from "@fortawesome/free-solid-svg-icons";
 import { GiMaterialsScience, GiAcid  } from "react-icons/gi";
 import { FaReact } from "react-icons/fa";
 import { useAppStore } from "@/store/store"; // Import useAppStore
@@ -50,6 +51,7 @@ const apps: LabApp[] = [
   { id: 11, name: "Academy", icon: faGraduationCap, description: "Academy Resources", path: "/academy", category: "Learning" },
   { id: 12, name: "Paws", icon: faPaw, description: "Paws", path: "/paws", category: "Fun" },
   { id: 13, name: "WhereQ React", icon: FaReact, description: "The shared @whereq/react component library", path: "/react", category: "Design System" },
+  { id: 14, name: "Luca React", icon: faGamepad, description: "Playground for the Luca game engine behind CatoBigato.com", path: "/luca", category: "Fun" },
 ];
 
 /** The number of primitives the @whereq/react demo exposes. */
